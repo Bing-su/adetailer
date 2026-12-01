@@ -158,14 +158,14 @@ def _key_left_to_right(bbox: list[T]) -> T:
 
 def _key_center_to_edge(bbox: list[T], *, center: tuple[float, float]) -> float:
     """
-    Center to edge
+    Distance from a center point to the center of a bounding box.
 
     Parameters
     ----------
     bbox: list[int] | list[float]
         list of [x1, y1, x2, y2]
-    image: Image.Image
-        the image
+    center: tuple[float, float]
+        center point
     """
     bbox_center = ((bbox[0] + bbox[2]) / 2, (bbox[1] + bbox[3]) / 2)
     return dist(center, bbox_center)
